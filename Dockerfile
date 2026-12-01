@@ -39,7 +39,7 @@ RUN case "$TARGETARCH" in amd64) a=x64 ;; arm64) a=arm64 ;; esac \
 
 # default Node (latest LTS) for every container, pinned so rebuilds are reproducible; a repo's .mise.toml node wins in its folders, elsewhere the mise shim falls back to this one. Bun is not in the image: a repo that needs it lists it in its .mise.toml.
 # Kept after the unpinned rtk/code layers so a Node bump does not refetch them.
-ARG NODE_VERSION=26.13.0
+ARG NODE_VERSION=26.14.0
 RUN case "$TARGETARCH" in amd64) a=x64 ;; arm64) a=arm64 ;; esac \
     && f="node-v${NODE_VERSION}-linux-${a}.tar.gz" \
     && curl -fsSL -o "/tmp/${f}" "https://nodejs.org/dist/v${NODE_VERSION}/${f}" \
