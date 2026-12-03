@@ -1,9 +1,9 @@
-# rtk's prebuilt aarch64 binary needs glibc 2.39 and bookworm has 2.36, so it is compiled here against bookworm's glibc; a separate stage keeps the Rust toolchain out of the image. The repo also holds rtk-proxy, so the package name is required.
-FROM rust:1-slim-bookworm AS rtk
+# rtk is compiled against the base image's glibc, so it can never need a newer one than the image has (its prebuilt aarch64 binary needed glibc 2.39 when the base was bookworm with 2.36); a separate stage keeps the Rust toolchain out of the image. The repo also holds rtk-proxy, so the package name is required.
+FROM rust:1-slim-trixie AS rtk
 RUN cargo install --git https://github.com/rtk-ai/rtk --locked rtk
 
 # dockbench-agent (agent/): serves /status and answers the Telegram bot's probes. Dependencies first, against a stub main, so a code change does not rebuild gix.
-FROM rust:1-slim-bookworm AS agent
+FROM rust:1-slim-trixie AS agent
 WORKDIR /src
 COPY agent/Cargo.toml agent/Cargo.lock ./
 RUN mkdir src && echo 'fn main() {}' > src/main.rs && cargo build --release --locked
@@ -11,7 +11,7 @@ COPY agent/src ./src
 # COPY keeps the context's older mtimes: touch so cargo rebuilds over the stub
 RUN touch src/main.rs && cargo build --release --locked
 
-FROM debian:bookworm-slim
+FROM debian:trixie-slim
 ARG TARGETARCH
 ENV DEBIAN_FRONTEND=noninteractive
 # a failed download piped into sh would otherwise feed it empty input and pass the build without the tool
