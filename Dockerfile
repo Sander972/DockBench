@@ -1,7 +1,6 @@
-# rtk is compiled against the base image's glibc, so it can never need a newer one than the image has (its prebuilt aarch64 binary needed glibc 2.39 when the base was bookworm with 2.36); a separate stage keeps the Rust toolchain out of the image. The repo also holds rtk-proxy, so the package name is required. Pinned to a release tag: the default branch (develop) carries an older version number than the releases.
+# rtk is compiled against the base image's glibc, so it can never need a newer one than the image has (its prebuilt aarch64 binary needed glibc 2.39 when the base was bookworm with 2.36); a separate stage keeps the Rust toolchain out of the image. The repo also holds rtk-proxy, so the package name is required. Built from master, rtk's release branch, so a rebuild picks up the latest release: the default branch (develop) carries an older version number than the releases.
 FROM rust:1-slim-trixie AS rtk
-ARG RTK_VERSION=1.3.0
-RUN cargo install --git https://github.com/rtk-ai/rtk --tag "v${RTK_VERSION}" --locked rtk
+RUN cargo install --git https://github.com/rtk-ai/rtk --branch master --locked rtk
 
 # dockbench-agent (agent/): serves /status and answers the Telegram bot's probes. Dependencies first, against a stub main, so a code change does not rebuild gix.
 FROM rust:1-slim-trixie AS agent
