@@ -169,4 +169,4 @@ IFS=$' \t\r\n' read -rd '' -a ids < <(sed 's/#.*//' /opt/dockbench/vscode/extens
 for id in "${ids[@]}"; do ext+=(--install-extension "$id"); done
 if [ "${INSTALL_CLAUDE:-1}" = "1" ]; then ext+=(--install-extension anthropic.claude-code); fi
 
-exec code tunnel --accept-server-license-terms --name "$TUNNEL_NAME" --server-data-dir "$SERVER_DATA" "${ext[@]}"
+exec /opt/dockbench/tunnel-loop.sh code tunnel --accept-server-license-terms --name "$TUNNEL_NAME" --server-data-dir "$SERVER_DATA" "${ext[@]}"

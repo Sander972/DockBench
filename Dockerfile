@@ -52,9 +52,9 @@ RUN useradd -m -u 1000 -s /bin/bash dev && echo "dev ALL=(ALL) NOPASSWD:ALL" > /
     && install -d -o dev -g dev /var/lib/dockbench \
     && echo 'export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"' > /etc/profile.d/dockbench.sh
 
-COPY entrypoint.sh /opt/dockbench/
+COPY entrypoint.sh tunnel-loop.sh /opt/dockbench/
 COPY vscode/ /opt/dockbench/vscode/
-RUN chmod +x /opt/dockbench/entrypoint.sh
+RUN chmod +x /opt/dockbench/entrypoint.sh /opt/dockbench/tunnel-loop.sh
 
 USER dev
 WORKDIR /home/dev
