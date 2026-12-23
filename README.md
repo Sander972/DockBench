@@ -154,6 +154,8 @@ docker compose -p myapp down                              # remove the container
 docker compose -p myapp down -v                           # remove everything, including code that is not pushed
 ```
 
+Every stop, and so every restart, also frees space in the volume: it deletes the VS Code server versions other than the one used last (about 500 MB each; a client on another VS Code version downloads its server again), the extension versions an update or an uninstall replaced, and the Claude Code plugin versions an update replaced.
+
 More projects? One `.env` file and one `-p <name>` per project.
 
 ### Get updates
